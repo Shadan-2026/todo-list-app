@@ -3,37 +3,76 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>To-Do List App</title>
+  <title>To-Do List</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <main class="container">
-    <header class="header">
-      <h1>To-Do List</h1>
-      <p>Organize your daily study and project tasks.</p>
-    </header>
+  <div class="app">
+    <div class="top-bar">
+      <div>
+        <h1>To-Do List</h1>
+        <p class="subtitle">Keep track of daily tasks and deadlines</p>
+      </div>
+      <button type="button" id="themeBtn" class="theme-btn">Dark mode</button>
+    </div>
 
-    <form id="todo-form" class="todo-form">
-      <input type="text" id="todo-input" placeholder="Add a new task..." required />
-      <select id="todo-priority" aria-label="Priority">
+    <div class="progress-box">
+      <div class="progress-info">
+        <span id="progressText">0 / 0 done</span>
+        <span id="progressPct">0%</span>
+      </div>
+      <div class="progress-bar">
+        <div id="progressFill" class="progress-fill"></div>
+      </div>
+    </div>
+
+    <form id="taskForm" class="task-form">
+      <input type="text" id="taskInput" placeholder="What do you need to do?" maxlength="180" />
+      <select id="priorityInput">
         <option value="Medium">Medium</option>
         <option value="High">High</option>
         <option value="Low">Low</option>
       </select>
-      <button type="submit">Add Task</button>
+      <select id="categoryInput">
+        <option value="Study">Study</option>
+        <option value="Project">Project</option>
+        <option value="Personal">Personal</option>
+        <option value="General">General</option>
+      </select>
+      <input type="date" id="dueInput" />
+      <button type="submit">Add</button>
     </form>
+    <p id="errorMsg" class="error-msg hidden"></p>
+
+    <div class="search-sort">
+      <input type="text" id="searchInput" placeholder="Search tasks..." />
+      <select id="sortSelect">
+        <option value="newest">Newest first</option>
+        <option value="priority">Priority (High to Low)</option>
+        <option value="due">Due date</option>
+      </select>
+    </div>
 
     <div class="toolbar">
-      <div class="filters">
+      <div class="filter-group">
         <button type="button" class="filter-btn active" data-filter="all">All</button>
         <button type="button" class="filter-btn" data-filter="active">Active</button>
         <button type="button" class="filter-btn" data-filter="completed">Completed</button>
       </div>
-      <span id="task-stats" class="stats">0 tasks left</span>
+      <div class="toolbar-actions">
+        <span id="leftCount" class="left-count">0 left</span>
+        <button type="button" id="markAllBtn" class="small-btn hidden">Mark all done</button>
+        <button type="button" id="clearDoneBtn" class="small-btn hidden">Clear completed</button>
+      </div>
     </div>
 
-    <ul id="todo-list" class="todo-list"></ul>
-  </main>
+    <ul id="taskList" class="task-list"></ul>
+  </div>
+
+  <div id="undoBar" class="undo-bar hidden">
+    <span id="undoText">Task removed</span>
+    <button type="button" id="undoBtn">Undo</button>
+  </div>
 
   <script src="script.js"></script>
 </body>

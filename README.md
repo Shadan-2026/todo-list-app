@@ -1,12 +1,14 @@
-# To-Do List Application
+# To-Do List
 
-A clean task management web application built with **HTML5**, **CSS3**, and **JavaScript**.
+A simple task manager built with HTML, CSS, and vanilla JavaScript.
 
-## Features
-- Add daily tasks with `High`, `Medium`, or `Low` priority labels.
-- Mark tasks as complete/incomplete and filter by **All**, **Active**, or **Completed**.
-- Delete individual tasks and track remaining pending items.
-- Automatic browser persistence via `localStorage`.
+## What it does
+- Add tasks with priority (`High`, `Medium`, `Low`), category (`Study`, `Project`, `Personal`, `General`), and an optional due date
+- Switch between light mode and dark mode (saved in `localStorage`)
+- Pin important tasks to the top
+- Search tasks, sort by newest/priority/due date, and filter by All, Active, or Completed
+- Double-click or click Edit to update any task inline
+- Mark all done, clear completed tasks, and undo accidental deletes
 
-## Run Locally
-Open `index.html` directly in any web browser.
+## Run locally
+Open `index.html` in a browser.
