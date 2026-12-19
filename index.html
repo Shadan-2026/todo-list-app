@@ -28,25 +28,25 @@
 
     <form id="taskForm" class="task-form">
       <input type="text" id="taskInput" placeholder="What do you need to do?" maxlength="180" />
-      <select id="priorityInput">
+      <select id="priorityInput" aria-label="Priority" title="Task priority">
         <option value="Medium">Medium</option>
         <option value="High">High</option>
         <option value="Low">Low</option>
       </select>
-      <select id="categoryInput">
+      <select id="categoryInput" aria-label="Category" title="Task category">
         <option value="Study">Study</option>
         <option value="Project">Project</option>
         <option value="Personal">Personal</option>
         <option value="General">General</option>
       </select>
-      <input type="date" id="dueInput" />
+      <input type="date" id="dueInput" aria-label="Due date" title="Optional due date" />
       <button type="submit">Add</button>
     </form>
     <p id="errorMsg" class="error-msg hidden"></p>
 
     <div class="search-sort">
-      <input type="text" id="searchInput" placeholder="Search tasks..." />
-      <select id="sortSelect">
+      <input type="search" id="searchInput" placeholder="Search tasks or categories..." aria-label="Search tasks" />
+      <select id="sortSelect" aria-label="Sort tasks" title="Sort tasks">
         <option value="newest">Newest first</option>
         <option value="priority">Priority (High to Low)</option>
         <option value="due">Due date</option>

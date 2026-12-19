@@ -89,6 +89,16 @@ function getTodayDate() {
   return `${year}-${month}-${day}`;
 }
 
+function formatDate(dateStr) {
+  const parts = dateStr.split('-');
+  if (parts.length !== 3) return dateStr;
+  const dateObj = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+  const currentYear = new Date().getFullYear();
+  const opts = { month: 'short', day: 'numeric' };
+  if (dateObj.getFullYear() !== currentYear) opts.year = 'numeric';
+  return dateObj.toLocaleDateString('en-US', opts);
+}
+
 function setTheme(dark) {
   document.body.classList.toggle('dark', dark);
   themeBtn.textContent = dark ? 'Light mode' : 'Dark mode';
@@ -179,10 +189,14 @@ function startEdit(id) {
   if (field) field.focus();
 }
 
-function saveEdit(id, newText, newPriority, newCategory, newDueDate) {
+function saveEdit(id, newText, newPriority, newCategory, newDueDate, inputEl) {
   const cleanText = newText.trim();
   if (!cleanText) {
-    showError('Task cannot be empty.');
+    if (inputEl) {
+      inputEl.classList.add('invalid');
+      inputEl.placeholder = 'Task cannot be empty';
+      inputEl.focus();
+    }
     return;
   }
   showError('');
@@ -210,9 +224,29 @@ function render() {
   if (visible.length === 0) {
     const empty = document.createElement('li');
     empty.className = 'empty-state';
-    empty.textContent = searchText.trim()
-      ? 'No tasks match your search.'
-      : 'Nothing here yet. Add a task above.';
+    const msg = document.createElement('span');
+    if (searchText.trim()) {
+      msg.textContent = `No tasks match "${searchText.trim()}".`;
+    } else if (filter !== 'all') {
+      msg.textContent = `No ${filter} tasks right now.`;
+    } else {
+      msg.textContent = 'Nothing here yet. Add a task above.';
+    }
+    empty.appendChild(msg);
+
+    if (searchText.trim() || filter !== 'all') {
+      const resetBtn = document.createElement('button');
+      resetBtn.type = 'button';
+      resetBtn.textContent = 'Show all tasks';
+      resetBtn.addEventListener('click', () => {
+        searchText = '';
+        searchInput.value = '';
+        setFilter('all');
+        render();
+      });
+      empty.appendChild(resetBtn);
+    }
+
     taskList.appendChild(empty);
   } else {
     visible.forEach((task) => {
@@ -259,7 +293,7 @@ function render() {
         saveBtn.className = 'save-btn';
         saveBtn.textContent = 'Save';
         saveBtn.addEventListener('click', () => {
-          saveEdit(task.id, editText.value, editPriority.value, editCategory.value, editDate.value);
+          saveEdit(task.id, editText.value, editPriority.value, editCategory.value, editDate.value, editText);
         });
 
         const cancelBtn = document.createElement('button');
@@ -271,10 +305,14 @@ function render() {
           render();
         });
 
+        editText.addEventListener('input', () => {
+          editText.classList.remove('invalid');
+        });
+
         editText.addEventListener('keydown', (e) => {
           if (e.key === 'Enter') {
             e.preventDefault();
-            saveEdit(task.id, editText.value, editPriority.value, editCategory.value, editDate.value);
+            saveEdit(task.id, editText.value, editPriority.value, editCategory.value, editDate.value, editText);
           } else if (e.key === 'Escape') {
             editingTaskId = null;
             render();
@@ -319,15 +357,16 @@ function render() {
 
       if (task.dueDate) {
         const dueTag = document.createElement('span');
+        const readable = formatDate(task.dueDate);
         if (task.dueDate === today) {
           dueTag.className = 'tag due-today';
           dueTag.textContent = 'Due today';
         } else if (task.dueDate < today && !task.done) {
           dueTag.className = 'tag overdue';
-          dueTag.textContent = `Overdue (${task.dueDate})`;
+          dueTag.textContent = `Overdue (${readable})`;
         } else {
           dueTag.className = 'tag';
-          dueTag.textContent = `Due ${task.dueDate}`;
+          dueTag.textContent = `Due ${readable}`;
         }
         tags.appendChild(dueTag);
       }
